@@ -7,7 +7,7 @@ import { Download, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
 
-// Drop the compiled PDF here: frontend/public/Naresh_Khatri_Resume.pdf
+// Compiled ATS CV served from public/me/cv.pdf
 const RESUME_PATH = "/me/cv.pdf";
 
 export default function ResumeView() {
