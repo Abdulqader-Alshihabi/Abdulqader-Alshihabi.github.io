@@ -222,6 +222,61 @@ const projects: Project[] = [
     },
   },
   {
+    id: "abdulqader-os",
+    category: "Agentic AI & Desktop",
+    title: "Abdulqader OS",
+    src: "/me/projects/abdulqader_os_home.png",
+    screenshots: [
+      "abdulqader_os_home.png",
+      "abdulqader_os_mission.png",
+      "abdulqader_os_approval.png",
+      "abdulqader_os_arabic.png",
+    ],
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.electron,
+        PROJECT_SKILLS.react,
+        PROJECT_SKILLS.ts,
+        PROJECT_SKILLS.tailwind,
+      ],
+      backend: [
+        PROJECT_SKILLS.node,
+        PROJECT_SKILLS.sqlite,
+        PROJECT_SKILLS.ollama,
+        PROJECT_SKILLS.mcp,
+        PROJECT_SKILLS.ai,
+      ],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/abdulqader-os-showcase",
+    live: "#",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Abdulqader OS - Local-First, Approval-First Desktop Agentic Operating Layer (v0.8.9)
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Problem &amp; Governance Model</TypographyH3>
+          <p className="font-mono mb-2">
+            Resolves stateless chat fragmentation and unverified AI file mutations through an offline-first local SQLite workspace (25 tables), revision- and SHA-hash-bound consent approvals, Windows DPAPI credential isolation, pre-dispatch secret withholding, and zero-silent-replay crash recovery.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Architecture, AI Hub &amp; Audit Proof</TypographyH3>
+          <p className="font-mono mb-2">
+            Engineered with Electron 45, React 19, strict TypeScript 6, procedural Three.js project galaxy, and native English/Arabic RTL support across 139 cycle-free modules. Coordinates 18 disabled-by-default Agent Studio specialists, Windows MXC sandboxed coding with fresh-stage test replay, and a Universal AI Hub (Codex CLI, Claude Code, Antigravity CLI, OpenAI, Gemini, DeepSeek, loopback Ollama, and schema-pinned read-only MCP). Audited across 152 adversarial scenarios with 0 P0 defects, 431 unit tests, and 17 Playwright E2E tests.
+          </p>
+          <SlideShow
+            images={[
+              "/me/projects/abdulqader_os_home.png",
+              "/me/projects/abdulqader_os_mission.png",
+              "/me/projects/abdulqader_os_approval.png",
+              "/me/projects/abdulqader_os_arabic.png",
+            ]}
+          />
+        </div>
+      );
+    },
+  },
+  {
     id: "res-handler",
     category: "AI Search & R&D",
     title: "res-handler",
