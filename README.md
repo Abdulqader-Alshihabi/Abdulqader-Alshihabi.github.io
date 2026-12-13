@@ -7,7 +7,7 @@
 [![Live Site](https://img.shields.io/badge/LIVE_PORTFOLIO-abdulqader--alshihabi.github.io-8B5CF6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://abdulqader-alshihabi.github.io/)
 [![Stack](https://img.shields.io/badge/Next.js_16.2_+_React_19.2-TypeScript_5-0F172A?style=for-the-badge&logo=next.js&logoColor=white)](#7-tier-adaptive-graphics--performance-engineering)
 [![3D Engine](https://img.shields.io/badge/Chibi3D_0.5_+_Three.js_0.185-WebGL2_%C2%B7_R3F-06B6D4?style=for-the-badge&logo=three.js&logoColor=white)](#procedural-chibi3d-keyboard--3d-multiplayer-game)
-[![Showcase](https://img.shields.io/badge/11_Projects_%C2%B7_16_Certs-MDX_Blog_%2B_Doodle_CV-10B981?style=for-the-badge)](#complete-portfolio-ecosystem)
+[![Showcase](https://img.shields.io/badge/12_Projects_%C2%B7_16_Certs-MDX_Blog_%2B_Doodle_CV-10B981?style=for-the-badge)](#complete-portfolio-ecosystem)
 
 [Explore Live Portfolio](https://abdulqader-alshihabi.github.io/) &nbsp;|&nbsp; [Engineering Problems Solved](#four-webgl--performance-problems-solved) &nbsp;|&nbsp; [3D Keyboard & Game Engine](#procedural-chibi3d-keyboard--3d-multiplayer-game) &nbsp;|&nbsp; [7-Tier Adaptive Graphics](#7-tier-adaptive-graphics--performance-engineering) &nbsp;|&nbsp; [Portfolio Map](#complete-portfolio-ecosystem)
 
@@ -20,7 +20,7 @@
 | **Multiplayer 3D Game** | **`Three.js 0.185.1`**, `@react-three/fiber 9.8.1`, `EffectComposer`, `UnrealBloomPass` | Lazy `next/dynamic`, 1–4 players (`20 Hz` prediction), `53` Graveyard GLBs + **`160`** horde |
 | **Performance Governor** | `adaptive-graphics.ts`, `use-perf-profile.tsx`, `scrolling-preview.tsx` | 7-tier FPS governor (`mean > 22ms` cap), `1200px` `IntersectionObserver`, `lastInt` preloader |
 | **Interactive Features** | `GSAP 3.12.5`, `Lenis 1.1.6`, `Motion 12.23.24`, Web Audio API, `canvas-confetti` | Right-click `RadialMenu` shockwaves, `ElasticCursor`, `startViewTransition` theme, Doodle CV |
-| **Content & Credentials** | `gray-matter`, `next-mdx-remote`, `zod` | **11 flagship projects**, **16 verified PDF certs**, `/blogs` (`200 wpm`), `/resume` |
+| **Content & Credentials** | `gray-matter`, `next-mdx-remote`, `zod` | **12 flagship projects**, **16 verified PDF certs**, `/blogs` (`200 wpm`), `/resume` |
 
 </div>
 
@@ -75,7 +75,7 @@ Rich 3D developer portfolios routinely suffer from four fatal production bugs: b
   <img src="assets/diagrams/diagram-4-complete-portfolio-map.png" alt="Portfolio Ecosystem: 11 Systems, 16 PDF Certificates, MDX Blogs, Doodle CV and Interactive Easter Eggs" width="100%" />
 </div>
 
-- **Curated Engineering Portfolio (`11` Systems + `16` Credentials):** Features projects spanning `IU CRIS` (`https://iu-cris-system.vercel.app/`), `res-handler`, `Saaed ERP`, `Shakkel Learn` & `Store`, `SiteSight`, `Faster R-CNN`, `Bone Fracture Classifier`, `Visual Similarity Search`, `CineVault`, `LearnHub`, and the `Portfolio` itself — plus **16 interactive PDF certificates** (`KAUST Academy`, `DeepLearning.AI`, `IBM`, `University of Michigan`, `Asaqefah & AWS`).
+- **Curated Engineering Portfolio (`12` Systems + `16` Credentials):** Features projects spanning `IU CRIS` (`https://iu-cris-system.vercel.app/`), `Abdulqader OS` (`abdulqader-os-showcase`), `res-handler`, `Saaed ERP`, `Shakkel Learn` & `Store`, `SiteSight`, `Faster R-CNN`, `Bone Fracture Classifier`, `Visual Similarity Search`, `CineVault`, `LearnHub`, and the `Portfolio` itself — plus **16 interactive PDF certificates** (`KAUST Academy`, `DeepLearning.AI`, `IBM`, `University of Michigan`, `Asaqefah & AWS`).
 - **Interactive Extras:** `/blogs` static MDX publisher (`gray-matter` + `zod`), `/resume` paired with a 5-color DPR-aware **HTML5 Doodle Canvas** over `/me/cv.pdf`, circular `document.startViewTransition()` theme switch, right-click **`RadialMenu`** (`canvas-confetti` + distance-scaled Web Audio + body shake), DevTools `window.abdulqader` easter egg, `'n'` key `NyanCat`, and reduced-motion-aware `404` memes (`assets/404/*-still.gif`).
 
 ---
@@ -87,7 +87,7 @@ Rich 3D developer portfolios routinely suffer from four fatal production bugs: b
 </div>
 
 > [!NOTE]
-> `output: "export"` compiles clean static bundles synchronized directly to the GitHub Pages root via `scratch/sync_out.py` (filtering out unchanged heavy GLB/audio binaries cleanly). Socket.IO features (`#general` chat, remote cursors, game multiplayer rooms, live keystroke counter) activate gracefully whenever `NEXT_PUBLIC_WS_URL` is configured.
+> `output: "export"` compiles clean static bundles synchronized directly to the GitHub Pages root via `scratch/sync_portfolio_out.py` (filtering out unchanged heavy GLB/audio binaries cleanly). Socket.IO features (`#general` chat, remote cursors, game multiplayer rooms, live keystroke counter) activate gracefully whenever `NEXT_PUBLIC_WS_URL` is configured.
 
 <div align="center">
 
