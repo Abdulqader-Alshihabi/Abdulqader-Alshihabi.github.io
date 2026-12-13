@@ -2,8 +2,7 @@ import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
-import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
 
@@ -88,7 +87,6 @@ const PROJECT_SKILLS = {
   express: brand("Express", "express-mono.svg"),
   reactQuery: brand("React Query", "react-query-mono.svg"),
   shadcn: brand("shadcn/ui", "shadcn-ui-mono.svg"),
-  // Not in the thesvg registry — keep the existing custom logo.
   aceternity: {
     title: "Aceternity",
     bg: "black",
@@ -97,7 +95,6 @@ const PROJECT_SKILLS = {
   },
   tailwind: brand("Tailwind", "tailwind-css-mono.svg"),
   docker: brand("Docker", "docker-mono.svg"),
-  // Not in the thesvg registry — keep the text mark.
   yjs: {
     title: "Y.js",
     bg: "black",
@@ -123,10 +120,8 @@ const PROJECT_SKILLS = {
   hono: brand("Hono", "hono-mono.svg"),
   redis: brand("Redis / BullMQ", "redis-mono.svg"),
   cloudflare: brand("Cloudflare", "cloudflare-mono.svg"),
-  // React Native reuses the React mark.
   reactNative: brand("React Native", "react-mono.svg"),
   betterAuth: brand("Better Auth", "better-auth-mono.svg"),
-  // Not in the thesvg registry — keep the text marks.
   zustand: {
     title: "Zustand",
     bg: "black",
@@ -137,7 +132,7 @@ const PROJECT_SKILLS = {
     title: "PartyKit",
     bg: "black",
     fg: "white",
-    icon: <span className="text-base">🎈</span>,
+    icon: <span className="text-xs font-bold">Pk</span>,
   },
   hocuspocus: {
     title: "Hocuspocus",
@@ -145,13 +140,10 @@ const PROJECT_SKILLS = {
     fg: "white",
     icon: <span className="text-xs font-bold">Hp</span>,
   },
-  // React Flow ships under the xyflow brand.
   reactFlow: brand("React Flow", "xyflow-mono.svg"),
   codemirror: brand("CodeMirror", "codemirror-mono.svg"),
-  // "Satori / sharp" — uses the sharp mark.
   satori: brand("Satori / sharp", "sharp-mono.svg"),
   turborepo: brand("Turborepo", "turborepo-mono.svg"),
-  // Vercel AI SDK uses the Vercel mark.
   aiSDK: brand("Vercel AI SDK", "vercel-mono.svg"),
   anthropic: brand("Anthropic Claude", "anthropic-mono.svg"),
   mistral: brand("Mistral AI", "mistral-ai-mono.svg"),
@@ -161,14 +153,12 @@ const PROJECT_SKILLS = {
   sqlite: brand("SQLite", "sqlite-mono.svg"),
   ffmpeg: brand("FFmpeg", "ffmpeg-mono.svg"),
   ollama: brand("Ollama", "ollama-mono.svg"),
-  // Not in the thesvg registry — keep the text mark.
   nextIntl: {
     title: "next-intl",
     bg: "black",
     fg: "white",
     icon: <span className="text-xs font-bold">i18n</span>,
   },
-  // Not in the thesvg registry — keep the text marks.
   expo: {
     title: "Expo",
     bg: "black",
@@ -197,153 +187,68 @@ export type Project = {
   github?: string;
   live: string;
 };
+
 const projects: Project[] = [
-  {
-    id: "sitesight",
-    category: "Edge AI & Vision",
-    title: "SiteSight — PPE Safety AI",
-    src: "/me/projects/project_placeholder.png",
-    screenshots: ["project_placeholder.png"],
-    skills: {
-      frontend: [PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
-    },
-    github: "https://github.com/Abdulqader-Alshihabi/SiteSight-Safety-Vision",
-    live: "https://abdulqader-alshihabi.github.io/SiteSight-Safety-Vision/",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            SiteSight — Real-Time Edge PPE Computer Vision System.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">High cloud GPU costs and bandwidth latency for continuous construction workplace monitoring.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">In-browser edge inference with YOLO11 and ONNX Runtime WebAssembly, executing zero-cloud real-time safety logging on HTML5 Canvas.</p>
-          <TypographyH3 className="my-4 mt-8">Technologies</TypographyH3>
-          <p className="font-mono mb-2">YOLO11 · PyTorch · ONNX Runtime Web · JavaScript · Canvas API · WebAssembly.</p>
-          <SlideShow images={["/me/projects/project_placeholder.png"]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "faster-rcnn",
-    category: "Deep Learning",
-    title: "Faster R-CNN Detection",
-    src: "/me/projects/project_placeholder.png",
-    screenshots: ["project_placeholder.png"],
-    skills: {
-      frontend: [PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
-    },
-    github: "https://github.com/Abdulqader-Alshihabi/Faster-RCNN-Object-Detection",
-    live: "https://abdulqader-alshihabi.github.io/Faster-RCNN-Object-Detection/",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            Faster R-CNN Deep Object Detection Pipeline.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Architecture</TypographyH3>
-          <p className="font-mono mb-2">Two-stage detection with ResNet-50 FPN backbone trained on PASCAL VOC across 20 object classes with 24ms inference latency.</p>
-          <TypographyH3 className="my-4 mt-8">Deployment</TypographyH3>
-          <p className="font-mono mb-2">Multi-file ONNX weight graph chunking for client-side browser runtime and companion FastAPI prediction microservice.</p>
-          <TypographyH3 className="my-4 mt-8">Technologies</TypographyH3>
-          <p className="font-mono mb-2">PyTorch · ResNet-50 FPN · TorchVision · ONNX · FastAPI · PASCAL VOC.</p>
-          <SlideShow images={["/me/projects/project_placeholder.png"]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "bone-fracture",
-    category: "Medical AI",
-    title: "Bone Fracture Classifier",
-    src: "/me/projects/project_placeholder.png",
-    screenshots: ["project_placeholder.png"],
-    skills: {
-      frontend: [PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
-    },
-    github: "https://github.com/Abdulqader-Alshihabi/Bone-Fracture-Classifier",
-    live: "https://abdulqader-alshihabi.github.io/Bone-Fracture-Classifier/",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            Bone Fracture Diagnostic Classification System.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">Need for rapid, reliable automated screening of multi-category orthopedic trauma in emergency radiology.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">Fine-tuned deep convolutional neural network (EfficientNet-B0) with multi-class diagnostic reporting and interactive browser-based ONNX diagnostic demo.</p>
-          <TypographyH3 className="my-4 mt-8">Technologies</TypographyH3>
-          <p className="font-mono mb-2">PyTorch · EfficientNet-B0 · ONNX · Scikit-learn · Medical Imaging.</p>
-          <SlideShow images={["/me/projects/project_placeholder.png"]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "visual-search",
-    category: "Multimodal AI",
-    title: "Visual Similarity Search",
-    src: "/me/projects/project_placeholder.png",
-    screenshots: ["project_placeholder.png"],
-    skills: {
-      frontend: [PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
-    },
-    github: "https://github.com/Abdulqader-Alshihabi/Visual-Similarity-Search",
-    live: "https://abdulqader-alshihabi.github.io/Visual-Similarity-Search/",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            Visual Similarity Search Engine with OpenAI CLIP.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">Traditional keyword search fails when indexing diverse visual concepts without manual tagging.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">Zero-shot multimodal retrieval computing 512-dimensional cosine similarity embeddings in real time in the user&apos;s browser.</p>
-          <TypographyH3 className="my-4 mt-8">Technologies</TypographyH3>
-          <p className="font-mono mb-2">OpenAI CLIP (ViT-B/32) · Client-Side Vector Search · PyTorch · JavaScript.</p>
-          <SlideShow images={["/me/projects/project_placeholder.png"]} />
-        </div>
-      );
-    },
-  },
   {
     id: "cris",
     category: "Graduation Project",
-    title: "Graduation Project (CRIS)",
+    title: "Islamic University CRIS",
     src: "/me/projects/cris_showcase.png",
     screenshots: ["cris_showcase.png"],
     skills: {
       frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react, PROJECT_SKILLS.tailwind],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.postgres],
+      backend: [PROJECT_SKILLS.postgres, PROJECT_SKILLS.supabase],
     },
     github: "https://github.com/Abdulqader-Alshihabi/Islamic-University-CRIS",
+    live: "https://iu-cris-system.vercel.app/",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Islamic University CRIS - Research Intelligence &amp; Big Data Platform (Dec 2026)
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Problem &amp; Scale</TypographyH3>
+          <p className="font-mono mb-2">
+            Reconciled 7,359 verified publications, 71,567 citations, and 1,375 researcher profiles across Scopus, OpenAlex, and ARCIF - isolating 98 duplicate preprints and resolving an 86% cross-source citation count discrepancy.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Architecture &amp; Impact</TypographyH3>
+          <p className="font-mono mb-2">
+            Built with React 19, TypeScript, TanStack Start (SSR), and PL/pgSQL: delivers an Empirical Bayes hierarchical forecast (R-squared = 0.98 across 13 colleges &amp; 29 departments), a bilingual pg_trgm matcher across 49,654 journals, and an immutable 4-stage reward engine governed by 8 PostgreSQL RLS roles.
+          </p>
+          <SlideShow images={["/me/projects/cris_showcase.png"]} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "res-handler",
+    category: "AI Search & R&D",
+    title: "res-handler",
+    src: "/me/projects/res_handler.jpg",
+    screenshots: ["res_handler.jpg"],
+    skills: {
+      frontend: [PROJECT_SKILLS.ts],
+      backend: [PROJECT_SKILLS.go, PROJECT_SKILLS.postgres, PROJECT_SKILLS.docker, PROJECT_SKILLS.ai],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/res-handler",
     live: "#",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Islamic University CRIS — Scholarly Big Data &amp; Research Intelligence Platform (Graduation Project · Dec 2026).
+            Research Commercialization &amp; Semantic Matching Platform
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
           <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">Fragmented research records across faculties and unindexed Scopus/OpenAlex scholarly publications.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">Reconciled 7,000+ publications and 70,000+ citations via automated DOI-based ETL pipelines in PostgreSQL, with executive quartile KPI dashboards for university leadership.</p>
-          <TypographyH3 className="my-4 mt-8">Scope</TypographyH3>
-          <p className="font-mono mb-2">Official B.Sc. Graduation Project (December 2026) · Comprehensive Institutional Research Platform.</p>
-          <SlideShow images={["/me/projects/cris_showcase.png"]} />
+          <p className="font-mono mb-2">
+            University research remained siloed inside institutional archives with no automated pathway to discover interdisciplinary synergies or connect faculties directly with corporate market needs.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Solution &amp; Architecture</TypographyH3>
+          <p className="font-mono mb-2">
+            Engineered in Go 1.25.4, Chi, htmx, and PostgreSQL 18.6: implements dual-tier pgvector HNSW retrieval (3,072-dim halfvec + 1,536-dim fallback), Hybrid Reciprocal Rank Fusion over a 400-candidate lexical/dense pool within a 1.5s SLA, a 5-round citation-verified AI assistant, PIN-locked partner portals, and strategic support for 17 specialized institutional Expert Houses.
+          </p>
+          <SlideShow images={["/me/projects/res_handler.jpg"]} />
         </div>
       );
     },
@@ -355,8 +260,8 @@ const projects: Project[] = [
     src: "/me/projects/saaed_erp.png",
     screenshots: ["saaed_erp.png"],
     skills: {
-      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.django, PROJECT_SKILLS.python, PROJECT_SKILLS.postgres],
+      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.ts, PROJECT_SKILLS.tailwind],
+      backend: [PROJECT_SKILLS.django, PROJECT_SKILLS.python, PROJECT_SKILLS.postgres, PROJECT_SKILLS.redis],
     },
     github: "https://github.com/Abdulqader-Alshihabi/Sync-ERP-HR",
     live: "#",
@@ -364,73 +269,49 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Core HR &amp; Payroll module of an ERP system — built during my internship at Asaqefah.
+            Saaed Enterprise HR &amp; Payroll ERP (Proprietary - NDA Protected)
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">What I built</TypographyH3>
-          <p className="font-mono mb-2">The core HR module with React.js and Django, including Saudi payroll (WPS).</p>
-          <TypographyH3 className="my-4 mt-8">Automation</TypographyH3>
-          <p className="font-mono mb-2">Automated cross-departmental HR-to-Finance workflows.</p>
-          <TypographyH3 className="my-4 mt-8">Scope</TypographyH3>
-          <p className="font-mono mb-2">Proprietary Enterprise System (NDA Protected).</p>
+          <TypographyH3 className="my-4 mt-8">Enterprise Engineering</TypographyH3>
+          <p className="font-mono mb-2">
+            Built across 14 modular Django 5 / DRF apps, React 19 Arabic RTL UI, PostgreSQL 16, and Redis 7 serving 30+ employees - replacing manual spreadsheets and accelerating monthly payroll reconciliation by over 4x.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Security &amp; Statutory Compliance</TypographyH3>
+          <p className="font-mono mb-2">
+            Enforces Saudi Labor Law GOSI step-ups, Article 84 End-of-Service gratuity, and in-memory Al Rajhi WPS (.xlsm) generation, backed by Fernet AES-128 PII encryption with HMAC-SHA256 blind indexing, 7-role RBAC + org-tree BOLA scoping, and &gt;=80% CI diff-cover gates. Screenshots withheld under corporate NDA.
+          </p>
           <SlideShow images={["/me/projects/saaed_erp.png"]} />
         </div>
       );
     },
   },
   {
-    id: "res-handler",
-    category: "AI Search",
-    title: "res-handler",
-    src: "/me/projects/res_handler.jpg",
-    screenshots: ["res_handler.jpg"],
-    skills: {
-      frontend: [PROJECT_SKILLS.react],
-      backend: [PROJECT_SKILLS.go, PROJECT_SKILLS.ai],
-    },
-    github: "https://github.com/Abdulqader-Alshihabi/res-handler",
-    live: "#",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            Research Commercialization &amp; Interdisciplinary Intelligence Platform.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">Academic research was isolated in institutional silos, commercial enterprises had no direct pathway to license university research, and faculties lacked mechanisms to discover cross-disciplinary research synergies.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">Aggregated university-wide research literature, profiled target corporate markets to commercialize academic research, built an AI cross-pollination matcher (e.g., pairing Computer Science and Arabic Linguistics scholars on natural language computing), and established 17 specialized institutional Expert Houses (بيوت خبرة).</p>
-          <TypographyH3 className="my-4 mt-8">Impact &amp; Architecture</TypographyH3>
-          <p className="font-mono mb-2">17 Specialized Expert Houses (بيوت خبرة) · High-performance Go (Golang 1.25) &amp; htmx · Sub-200ms pgvector cosine similarity.</p>
-          <SlideShow images={["/me/projects/res_handler.jpg"]} />
-        </div>
-      );
-    },
-  },
-  {
     id: "shakkel-learn",
-    category: "LMS",
+    category: "Corporate LMS",
     title: "Shakkel LMS Platform",
     src: "/me/projects/shakkel_learn.jpg",
     screenshots: ["shakkel_learn.jpg"],
     skills: {
-      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react],
+      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react, PROJECT_SKILLS.tailwind],
       backend: [PROJECT_SKILLS.supabase, PROJECT_SKILLS.postgres],
     },
-    github: "#",
+    github: "https://github.com/Abdulqader-Alshihabi/shakkel-learn",
     live: "https://learn.shakkel.store/",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Shakkel Learn — Corporate Workforce Training LMS.
+            Shakkel Learn - Bilingual SSR Corporate Training &amp; CAD LMS
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">Fragmented industrial training and lack of role access control.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">Multi-tenant RBAC, a Tiptap course builder and exam integrity.</p>
+          <TypographyH3 className="my-4 mt-8">Architecture &amp; Compliance</TypographyH3>
+          <p className="font-mono mb-2">
+            Engineered with React 19, TanStack Router, static Arabic RTL / English SSR prerendering, and Supabase PostgreSQL governed by 155+ RLS policies across 7 database roles and 7 Deno Edge Functions.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Key Capabilities</TypographyH3>
+          <p className="font-mono mb-2">
+            Integrates an integer-halala Moyasar billing ledger with ZATCA Phase-1 TLV QR invoices, stripped-key locked exam delivery, Three.js 3D STL CAD lesson previews, and Saudi PDPL data export &amp; erasure workflows.
+          </p>
           <SlideShow images={["/me/projects/shakkel_learn.jpg"]} />
         </div>
       );
@@ -438,28 +319,160 @@ const projects: Project[] = [
   },
   {
     id: "shakkel-store",
-    category: "E-Commerce",
+    category: "B2B E-Commerce",
     title: "Shakkel Industrial Store",
     src: "/me/projects/shakkel_store.png",
     screenshots: ["shakkel_store.png"],
     skills: {
-      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react],
-      backend: [PROJECT_SKILLS.supabase],
+      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react, PROJECT_SKILLS.tailwind],
+      backend: [PROJECT_SKILLS.supabase, PROJECT_SKILLS.postgres],
     },
-    github: "#",
+    github: "https://github.com/Abdulqader-Alshihabi/Industrial_Shakkel",
     live: "https://shakkel.store/",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Shakkel Industrial &amp; Packaging E-Commerce.
+            Shakkel Industrial &amp; Packaging B2B Procurement Storefront
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">Slow manual email/phone quotation cycles for bulk packaging.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">Dynamic automated RFQ quote calculation with 15% VAT and live sync.</p>
+          <TypographyH3 className="my-4 mt-8">Transactional B2B Workflows</TypographyH3>
+          <p className="font-mono mb-2">
+            Automated bilingual Arabic/English bulk packaging RFQ procurement across 17 PostgreSQL tables and 64 Saudi cities, cutting manual quotation turnaround time by over 70%.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Inventory Locks &amp; Live Sync</TypographyH3>
+          <p className="font-mono mb-2">
+            Enforces atomic SECURITY DEFINER quote RPCs and FOR UPDATE row-locked inventory triggers across a 7-state RFQ funnel, paired with Realtime WebSocket admin alerts and a dynamic Edge XML sitemap indexing up to 5,000 SKUs.
+          </p>
           <SlideShow images={["/me/projects/shakkel_store.png"]} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "sitesight",
+    category: "Edge AI & Vision",
+    title: "SiteSight - PPE Safety AI",
+    src: "/me/projects/sitesight_ui.png",
+    screenshots: ["sitesight_ui.png", "sitesight_showcase.png"],
+    skills: {
+      frontend: [PROJECT_SKILLS.js],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/SiteSight-Safety-Vision",
+    live: "https://abdulqader-alshihabi.github.io/SiteSight-Safety-Vision/",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            SiteSight - Zero-Cloud Edge PPE Construction Safety Vision
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Model &amp; Evaluation</TypographyH3>
+          <p className="font-mono mb-2">
+            Trained a 101-layer fused YOLO11n detector (2.60M parameters, 10.18 MiB ONNX) across 17 construction PPE and heavy-machinery classes, achieving 0.873 held-out test box precision, 0.465 mAP@0.50, and 4.7 ms A100 inference latency.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Browser WASM Runtime</TypographyH3>
+          <p className="font-mono mb-2">
+            Runs in-browser ONNX Runtime Web WASM inference across 8,400 candidate predictions per 640x640 frame with critical violation alerts (no-hardhat, no-mask, no-safety vest) and downloadable JSON compliance reports.
+          </p>
+          <SlideShow images={["/me/projects/sitesight_ui.png", "/me/projects/sitesight_showcase.png"]} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "faster-rcnn",
+    category: "Deep Learning",
+    title: "Faster R-CNN Detection",
+    src: "/me/projects/faster_rcnn_diagram.png",
+    screenshots: ["faster_rcnn_diagram.png", "faster_rcnn_showcase.png"],
+    skills: {
+      frontend: [PROJECT_SKILLS.js],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/Faster-RCNN-Object-Detection",
+    live: "https://abdulqader-alshihabi.github.io/Faster-RCNN-Object-Detection/",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Faster R-CNN ResNet-50 FPN Pipeline &amp; Chunked ONNX Runtime
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Benchmark Performance</TypographyH3>
+          <p className="font-mono mb-2">
+            Fine-tuned Faster R-CNN ResNet-50 FPN (41.40M total / 107,625 trainable head parameters) across 21 PASCAL VOC 2007 label indices, achieving 81.75% held-out Test mAP@0.50 across 4,952 images at 24.45 ms median A100 latency.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Static Shard &amp; API Engineering</TypographyH3>
+          <p className="font-mono mb-2">
+            Sharded the 158.39 MiB ONNX model into three SHA-256 verified 60 MiB binary parts for static Web Worker assembly alongside a hardened FastAPI /predict microservice restoring FrozenBatchNorm2d epsilon parameters.
+          </p>
+          <SlideShow images={["/me/projects/faster_rcnn_diagram.png", "/me/projects/faster_rcnn_showcase.png"]} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "bone-fracture",
+    category: "Medical AI",
+    title: "Bone Fracture Classifier",
+    src: "/me/projects/fracturescope_ui.png",
+    screenshots: ["fracturescope_ui.png", "bone_fracture_showcase.png"],
+    skills: {
+      frontend: [PROJECT_SKILLS.js],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/Bone-Fracture-Classifier",
+    live: "https://abdulqader-alshihabi.github.io/Bone-Fracture-Classifier/",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Leakage-Audited Medical Radiograph Classifier (EfficientNet-B0)
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Forensic Leakage Audit</TypographyH3>
+          <p className="font-mono mb-2">
+            Audited 1,686 raw X-ray radiographs via post-EXIF pixel hashing to eliminate 288 cross-split duplicates and 124 conflicting-label clusters, locking a zero-leakage 1,398-image split across 12 fracture morphologies.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Training &amp; ONNX Parity</TypographyH3>
+          <p className="font-mono mb-2">
+            Progressive 3-stage EfficientNet-B0 training (4.02M params) delivered 49.07% honest held-out test accuracy (86.1% Compression-Crush recall), exported as a 15.34 MiB embedded-normalization ONNX graph verified within 7.75e-7 max logit error.
+          </p>
+          <SlideShow images={["/me/projects/fracturescope_ui.png", "/me/projects/bone_fracture_showcase.png"]} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "visual-search",
+    category: "Multimodal AI",
+    title: "Visual Similarity Search",
+    src: "/me/projects/visual_search_showcase.png",
+    screenshots: ["visual_search_showcase.png", "visual_search_diagram.png"],
+    skills: {
+      frontend: [PROJECT_SKILLS.js],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.ai],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/Visual-Similarity-Search",
+    live: "https://abdulqader-alshihabi.github.io/Visual-Similarity-Search/",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            LensVector - Serverless CLIP ViT-B/32 Vector Search
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Zero-DB Vector Engine</TypographyH3>
+          <p className="font-mono mb-2">
+            Packs 2,000 unit-L2-normalized 512-dimensional OpenAI CLIP (ViT-B/32 q8) embeddings into a 3.91 MiB Float32 binary matrix loaded directly into browser RAM for deterministic linear dot-product cosine ranking without external vector DB infrastructure.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Disjoint Evaluation</TypographyH3>
+          <p className="font-mono mb-2">
+            Evaluated on 200 unseen queries across 200 Tiny-ImageNet categories, achieving 27.1% Precision@5 and 59.0% Hit@5 - a 22.6x Precision@5 lift over raw 8x8 RGB pixel baselines.
+          </p>
+          <SlideShow images={["/me/projects/visual_search_showcase.png", "/me/projects/visual_search_diagram.png"]} />
         </div>
       );
     },
@@ -471,8 +484,8 @@ const projects: Project[] = [
     src: "/me/projects/learning_hub.png",
     screenshots: ["learning_hub.png"],
     skills: {
-      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react],
-      backend: [PROJECT_SKILLS.supabase],
+      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react, PROJECT_SKILLS.tailwind],
+      backend: [PROJECT_SKILLS.supabase, PROJECT_SKILLS.postgres],
     },
     github: "https://github.com/Abdulqader-Alshihabi/LearningHub",
     live: "https://abdulqader-alshihabi.github.io/LearningHub/",
@@ -480,13 +493,17 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            LearnHub — Modern Enterprise LMS Platform.
+            LearnHub - Multi-Role Enterprise LMS Platform
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">LMS demo failure during database standby / cold starts.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">A graceful offline seed-data fallback layer ensuring 100% uptime.</p>
+          <TypographyH3 className="my-4 mt-8">Schema &amp; Media Security</TypographyH3>
+          <p className="font-mono mb-2">
+            Built with React 18.3, TanStack Query v5, and a consolidated 21-table PostgreSQL schema spanning 6 storage buckets - isolating private course videos (500 MB) and PDFs via enrollment-checked folder RLS policies.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Resilient Demo Architecture</TypographyH3>
+          <p className="font-mono mb-2">
+            Features a 5-step course authoring approval log, timed MCQ quizzes, Realtime chat/notifications, and an automatic offline seed-data fallback layer keeping evaluator demos responsive cleanly.
+          </p>
           <SlideShow images={["/me/projects/learning_hub.png"]} />
         </div>
       );
@@ -494,13 +511,13 @@ const projects: Project[] = [
   },
   {
     id: "cinevault",
-    category: "Web & Desktop",
+    category: "Desktop & Web",
     title: "CineVault Movies",
     src: "/me/projects/cinevault.png",
     screenshots: ["cinevault.png"],
     skills: {
       frontend: [PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.python],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.sqlite],
     },
     github: "https://github.com/Abdulqader-Alshihabi/Movie-Organizer-Desktop-App",
     live: "https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/",
@@ -508,13 +525,17 @@ const projects: Project[] = [
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            CineVault — Web &amp; Desktop Movie Management.
+            CineVault - Python PyQt5 Desktop Organizer &amp; Web Companion
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">Problem</TypographyH3>
-          <p className="font-mono mb-2">Sluggish UI jitter and unencrypted multi-user profiles.</p>
-          <TypographyH3 className="my-4 mt-8">Solution</TypographyH3>
-          <p className="font-mono mb-2">Responsive profiles, SHA-256 security and 60fps animations.</p>
+          <TypographyH3 className="my-4 mt-8">Desktop Engineering</TypographyH3>
+          <p className="font-mono mb-2">
+            Engineered in Python 3, PyQt5 (6 Qt Designer XML views), and SQLite3 (movies.db) using fixed 150x150 container boxing for zero-jitter QPropertyAnimation hover scaling and dynamic QSS glow shadows.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Multi-Profile Security &amp; Showcase</TypographyH3>
+          <p className="font-mono mb-2">
+            Supports dual 1-click family access or SHA-256 locked profiles, rollback-safe transactional deletion cleanup, multi-genre tag parsing, and a companion interactive HTML5/JS catalog presentation.
+          </p>
           <SlideShow images={["/me/projects/cinevault.png"]} />
         </div>
       );
