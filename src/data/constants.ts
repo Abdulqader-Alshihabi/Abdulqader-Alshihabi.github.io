@@ -234,12 +234,12 @@ export type Experience = {
 export const EXPERIENCE: Experience[] = [
   {
     id: 1,
-    periods: [{ start: "Jul 2026", end: "Present" }],
+    periods: [{ start: "Jul 2026", end: "Nov 2026" }],
     title: "Research & Innovation Consultant",
     company: "Islamic University of Madinah · Part-time · Madinah (Hybrid)",
     description: [
-      "Institute of Research & Consulting Studies: leading technical development, operational execution, and project lifecycles.",
-      "Steering technical architecture, development workflows, and research initiatives.",
+      "Institute of Research & Consulting Studies: led technical development, operational execution, and project lifecycles.",
+      "Steered technical architecture, development workflows, and research initiatives.",
     ],
     skills: [
       SkillNames.PYTHON,
@@ -288,7 +288,7 @@ export const EXPERIENCE: Experience[] = [
 export const ABOUT = {
   paragraphs: [
     "Hello! My name is Abdulqader Alshihabi, a Computer Science graduate (December 2026, Second Class Honors, GPA: 4.62 / 5.00) from the Islamic University of Madinah, passionate about engineering scalable backend systems, enterprise software, and artificial intelligence solutions.",
-    "Currently serving as a Research & Innovation Consultant (Part-time) at the Institute of Research and Consulting Studies, steering technical architecture, development workflows, and research initiatives.",
+    "Served as a Research & Innovation Consultant (Part-time, Jul 2026 - Nov 2026) at the Institute of Research and Consulting Studies, steering technical architecture, development workflows, and research initiatives.",
     "Previously completed an intensive Software Engineering Internship at Asaqefah for Business Development, engineering core ERP modules with React.js and Django with automated cross-departmental business workflows.",
     "Holding 16 verified professional credentials across Computer Vision, Deep Learning, and Cloud Systems from prestigious institutions including KAUST Academy, DeepLearning.AI, IBM, and AWS.",
   ],
