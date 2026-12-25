@@ -1,16 +1,30 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Download, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import ResumeDoodle from "./resume-doodle";
 
-// Compiled ATS CV served from public/me/cv.pdf
-const RESUME_PATH = "/me/cv.pdf";
+// One-page CVs served from public/me. /me/cv.pdf is a copy of the software one.
+const RESUMES = [
+  {
+    id: "software",
+    label: "Software",
+    path: "/me/Abdulqader_Alshihabi_Software_Engineer_CV.pdf",
+  },
+  {
+    id: "ai",
+    label: "AI",
+    path: "/me/Abdulqader_Alshihabi_AI_Engineer_CV.pdf",
+  },
+];
 
 export default function ResumeView() {
+  const [resume, setResume] = useState(RESUMES[0]);
+
   return (
     <div className="flex min-h-screen flex-col font-sans">
       {/* Hide the global nav on mobile, only while this page is mounted */}
@@ -27,7 +41,7 @@ export default function ResumeView() {
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-4 flex items-center justify-between gap-4"
+          className="mb-4 flex flex-wrap items-center justify-between gap-4"
         >
           <Link
             href="/"
@@ -36,9 +50,31 @@ export default function ResumeView() {
             <ArrowLeft className="h-4 w-4" />
             Back to portfolio
           </Link>
+          <div
+            role="group"
+            aria-label="Choose a CV"
+            className="flex rounded-full border border-border/60 p-1"
+          >
+            {RESUMES.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                aria-pressed={r.id === resume.id}
+                onClick={() => setResume(r)}
+                className={cn(
+                  "rounded-full px-4 py-1.5 text-sm transition-colors",
+                  r.id === resume.id
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
           <Button>
             <a
-              href={RESUME_PATH}
+              href={resume.path}
               download
               className="flex gap-2 text-sm transition-colors hover:text-foreground"
             >
@@ -59,8 +95,9 @@ export default function ResumeView() {
           className="aspect-[210/297] w-full overflow-hidden rounded-2xl bg-white shadow-xl"
         >
           <ResumeDoodle
-            src={`${RESUME_PATH}#toolbar=0&navpanes=0&view=FitH`}
-            title="Abdulqader Alshihabi — Résumé"
+            key={resume.id}
+            src={`${resume.path}#toolbar=0&navpanes=0&view=FitH`}
+            title={`Abdulqader Alshihabi — ${resume.label} résumé`}
           />
         </motion.div>
       </div>

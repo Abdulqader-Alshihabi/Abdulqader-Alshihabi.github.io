@@ -290,12 +290,12 @@ export const ABOUT = {
     "Hello! My name is Abdulqader Alshihabi, a Computer Science graduate (December 2026, Second Class Honors, GPA: 4.63 / 5.00) from the Islamic University of Madinah, passionate about engineering scalable backend systems, enterprise software, and artificial intelligence solutions.",
     "Served as a Research & Innovation Consultant (Part-time, Jul 2026 - Nov 2026) at the Institute of Research and Consulting Studies, steering technical architecture, development workflows, and research initiatives.",
     "Previously completed an intensive Software Engineering Internship at Asaqefah for Business Development, engineering core ERP modules with React.js and Django with automated cross-departmental business workflows.",
-    "Holding 16 verified professional credentials across Computer Vision, Deep Learning, and Cloud Systems from prestigious institutions including KAUST Academy, DeepLearning.AI, IBM, and AWS.",
+    "Holding 15 verified professional credentials across Computer Vision, Deep Learning, and Cloud Systems from prestigious institutions including KAUST Academy, DeepLearning.AI, IBM, and AWS.",
   ],
   stats: [
     { value: "4.63", label: "GPA / 5.00 · Second Class Honors" },
     { value: "10+", label: "Frameworks & Dev Tools" },
-    { value: "16", label: "Verified Credentials" },
+    { value: "15", label: "Verified Credentials" },
   ],
   focus: [
     {

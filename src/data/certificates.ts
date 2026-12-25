@@ -55,16 +55,6 @@ export const CERTIFICATES: Certificate[] = [
     pdf: `${PDF}/kaust-introductory-ai-program.pdf`,
   },
   {
-    id: 4,
-    title: "KAUST Academy AI Specialization Selection",
-    issuer: "KAUST Academy & Islamic Univ.",
-    category: "ai",
-    categoryLabel: "AI & Academic",
-    year: "2026",
-    credId: "IU-KAUST-2026",
-    pdf: `${PDF}/kaust-ai-specialization-selection.pdf`,
-  },
-  {
     id: 5,
     title: "Improving Deep Neural Networks",
     issuer: "DeepLearning.AI (Andrew Ng)",
