@@ -226,6 +226,48 @@ const projects: Project[] = [
     },
   },
   {
+    id: "asaqefah-analytics",
+    category: "Financial & Admin BI",
+    title: "Asaqefah Clubs Analytics",
+    src: "/me/projects/asaqefah_analytics_cover.png",
+    screenshots: [
+      "asaqefah_analytics_cover.png",
+      "asaqefah_analytics_engine.png",
+      "asaqefah_analytics_pipeline.png",
+    ],
+    skills: {
+      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.react],
+      backend: [PROJECT_SKILLS.postgres, PROJECT_SKILLS.supabase],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/asaqefah-clubs-analytics",
+    live: "#",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Asaqefah Clubs - Financial, Custody &amp; Administrative Analytics Platform
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">From Paper &amp; Scattered Excel to Visual BI</TypographyH3>
+          <p className="font-mono mb-2">
+            Replaced fragmented paper enrollment forms, ad-hoc financial spreadsheets, paper evaluations, and memory-based attendance with a unified PostgreSQL &amp; Recharts PWA spanning 22 administrative modules, 6 supervisor screens, and 6 real-time executive financial KPIs computed in exact integer halalas.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Auditable 12-Sheet Reporting &amp; Verified Quality</TypographyH3>
+          <p className="font-mono mb-2">
+            Features diff-preview Excel ingestion preserving Cash vs. Network splits, Arabic-normalized per-person custody statements, a Break-Even Budget Simulator, 12-sheet ExcelJS executive workbooks with embedded 2x Retina Canvas charts, multi-season RLS isolation, 352 passing Vitest tests, and 65.5% smaller mobile registration payload (LCP 6.0s to 2.2s). All figures shown in visuals are synthetic illustrative demo data; source code remains private.
+          </p>
+          <SlideShow
+            images={[
+              "/me/projects/asaqefah_analytics_cover.png",
+              "/me/projects/asaqefah_analytics_engine.png",
+              "/me/projects/asaqefah_analytics_pipeline.png",
+            ]}
+          />
+        </div>
+      );
+    },
+  },
+  {
     id: "iu-mushaf",
     category: "Institutional Mobile App",
     title: "IU Mushaf (10 Qira'at)",
