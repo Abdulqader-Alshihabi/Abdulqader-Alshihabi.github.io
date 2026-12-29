@@ -168,6 +168,10 @@ const PROJECT_SKILLS = {
   django: { title: "Django", bg: "black", fg: "white", icon: <span className="text-xs font-bold">dj</span> },
   go: { title: "Go", bg: "black", fg: "white", icon: <span className="text-xs font-bold">Go</span> },
   java: { title: "Java", bg: "black", fg: "white", icon: <span className="text-xs font-bold">Java</span> },
+  flutter: { title: "Flutter", bg: "black", fg: "white", icon: <span className="text-xs font-bold">Fl</span> },
+  dart: { title: "Dart", bg: "black", fg: "white", icon: <span className="text-xs font-bold">Dt</span> },
+  bloc: { title: "BLoC / Cubit", bg: "black", fg: "white", icon: <span className="text-xs font-bold">BL</span> },
+  glsl: { title: "GLSL Shader", bg: "black", fg: "white", icon: <span className="text-xs font-bold">GL</span> },
   ai: { title: "AI / Vector Search", bg: "black", fg: "white", icon: <span className="text-xs font-bold">AI</span> },
   mcp: {
     title: "MCP",
@@ -217,6 +221,95 @@ const projects: Project[] = [
             Built with React 19, TypeScript, TanStack Start (SSR), and PL/pgSQL: delivers an Empirical Bayes hierarchical forecast (R-squared = 0.98 across 13 colleges &amp; 29 departments), a bilingual pg_trgm matcher across 49,654 journals, and an immutable 4-stage reward engine governed by 8 PostgreSQL RLS roles.
           </p>
           <SlideShow images={["/me/projects/cris_showcase.png"]} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "iu-mushaf",
+    category: "Institutional Mobile App",
+    title: "IU Mushaf (10 Qira'at)",
+    src: "/me/projects/iu_mushaf_cover.png",
+    screenshots: [
+      "iu_mushaf_cover.png",
+      "iu_mushaf_riwayat.jpg",
+      "iu_mushaf_page.jpg",
+      "iu_mushaf_differences.jpg",
+      "iu_mushaf_ayah.jpg",
+      "iu_mushaf_night.jpg",
+    ],
+    skills: {
+      frontend: [PROJECT_SKILLS.flutter, PROJECT_SKILLS.dart, PROJECT_SKILLS.bloc],
+      backend: [],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/iu-mushaf-showcase",
+    live: "#",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            IU Mushaf - First Institutional Quran App Supporting All 10 Qira&apos;at (20 Riwayat)
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Lineage &amp; Institutional Redesign</TypographyH3>
+          <p className="font-mono mb-2">
+            Continued from a previous cohort&apos;s graduation project at the Islamic University of Madinah: completely redesigned the UI/UX across phone, iPad two-page spreads, and foldables, and modernized the stack onto Flutter 3.47.9, Dart 3.9, flutter_bloc 9.1, get_it 9.3, just_audio 0.10, and a jcenter-free local flutter_qiblah patch across 198 commits and 145 automated test suites.
+          </p>
+          <TypographyH3 className="my-4 mt-8">10 Qira&apos;at Typography &amp; Scholarly Engine</TypographyH3>
+          <p className="font-mono mb-2">
+            First institutional Mushaf application supporting all 10 Canonical Qira&apos;at (7 Riwayat live + 13 staged behind College of Quran approval gates). Renders 604 dedicated King Fahd Complex per-page QCF fonts alongside delta-synthesized Riwayat matching printed Madinah line breaks, color-highlighted inline differences, Al-Shatibiyyah and Al-Durrah proofs, Tafsir, Khatma planner, prayer times, Qibla, and background audio. Source code remains private.
+          </p>
+          <SlideShow
+            images={[
+              "/me/projects/iu_mushaf_cover.png",
+              "/me/projects/iu_mushaf_ayah.jpg",
+              "/me/projects/iu_mushaf_night.jpg",
+            ]}
+          />
+        </div>
+      );
+    },
+  },
+  {
+    id: "iron-glass",
+    category: "Mobile Fitness & GLSL",
+    title: "Iron Glass",
+    src: "/me/projects/iron_glass_overview.png",
+    screenshots: [
+      "iron_glass_overview.png",
+      "iron_glass_workout.png",
+      "iron_glass_dock.png",
+      "iron_glass_stats.png",
+    ],
+    skills: {
+      frontend: [PROJECT_SKILLS.flutter, PROJECT_SKILLS.dart, PROJECT_SKILLS.glsl],
+      backend: [PROJECT_SKILLS.sqlite],
+    },
+    github: "https://github.com/Abdulqader-Alshihabi/iron-glass-showcase",
+    live: "#",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Iron Glass - Offline-First Strength Training &amp; Gym Analytics App (Android &amp; iOS)
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Market Differentiation</TypographyH3>
+          <p className="font-mono mb-2">
+            Eliminates subscription paywalls, cloud lock-in, and cluttered workout tables through 100% local SQLite persistence, 1-2 tap gym floor set logging, an inverted full-screen draining rest timer with native background notifications, rotation-based plans, and a 1,014-exercise bilingual catalog scoring 20/20 first-result hits on colloquial Arabic gym search.
+          </p>
+          <TypographyH3 className="my-4 mt-8">Shader Craft &amp; Strength Analytics</TypographyH3>
+          <p className="font-mono mb-2">
+            Engineered with Flutter 3.47, Dart 3.13, a custom GLSL 460 Liquid Glass refracting dock shader (shaders/lens.frag), deterministic 7-state progressive overload suggestions with per-side barbell plate breakdown, 90-day 1RM and plateau analytics, 99.8% timer rebuild reduction (3,400 to 6/sec), 14 automated test suites, and dual Android APK + cloud iOS IPA CI/CD. Source code remains private.
+          </p>
+          <SlideShow
+            images={[
+              "/me/projects/iron_glass_overview.png",
+              "/me/projects/iron_glass_workout.png",
+              "/me/projects/iron_glass_dock.png",
+              "/me/projects/iron_glass_stats.png",
+            ]}
+          />
         </div>
       );
     },

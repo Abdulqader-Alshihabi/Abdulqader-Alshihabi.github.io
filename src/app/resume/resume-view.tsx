@@ -17,8 +17,13 @@ const RESUMES = [
   },
   {
     id: "ai",
-    label: "AI",
+    label: "AI & ML",
     path: "/me/Abdulqader_Alshihabi_AI_Engineer_CV.pdf",
+  },
+  {
+    id: "data",
+    label: "Data Analyst",
+    path: "/me/Abdulqader_Alshihabi_Data_Analyst_CV.pdf",
   },
 ];
 
