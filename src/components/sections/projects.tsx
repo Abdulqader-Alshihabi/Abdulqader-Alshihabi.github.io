@@ -11,19 +11,80 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
-import projects, { Project } from "@/data/projects";
+import projects, {
+  PROJECT_FILTERS,
+  Project,
+  ProjectFilter,
+} from "@/data/projects";
 import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
 
 const ProjectsSection = () => {
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
+
+  const filteredProjects =
+    activeFilter === "All"
+      ? projects
+      : projects.filter((project) => project.domains.includes(activeFilter));
+
+  const getCount = (filter: ProjectFilter) =>
+    filter === "All"
+      ? projects.length
+      : projects.filter((p) => p.domains.includes(filter)).length;
+
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
       <SectionHeader id="projects" title="Projects" />
+
+      {/* Category filter bar */}
+      <div
+        role="tablist"
+        aria-label="Filter projects by domain"
+        className="flex flex-wrap items-center justify-center gap-2.5 mb-8"
+      >
+        {PROJECT_FILTERS.map((filter) => {
+          const isActive = activeFilter === filter;
+          return (
+            <button
+              key={filter}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveFilter(filter)}
+              className={`group inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 border ${
+                isActive
+                  ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                  : "bg-background/60 text-muted-foreground border-white/10 hover:border-white/25 hover:text-foreground backdrop-blur-sm"
+              }`}
+            >
+              <span>{filter}</span>
+              <span
+                className={`text-[11px] font-mono rounded-full px-1.5 py-0.5 leading-none ${
+                  isActive
+                    ? "bg-primary-foreground/15 text-primary-foreground"
+                    : "bg-white/5 text-muted-foreground group-hover:text-foreground"
+                }`}
+              >
+                {getCount(filter)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {filteredProjects.map((project) => (
+          <motion.div
+            key={project.id}
+            layout
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <ProjectCard project={project} />
+          </motion.div>
         ))}
       </div>
     </SectionWrapper>

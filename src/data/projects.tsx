@@ -180,9 +180,26 @@ const PROJECT_SKILLS = {
     icon: <span className="text-xs font-bold">MCP</span>,
   },
 };
+export type ProjectDomain =
+  | "AI"
+  | "Web Applications"
+  | "Mobile Applications"
+  | "Data & Analytics";
+
+export const PROJECT_FILTERS = [
+  "All",
+  "AI",
+  "Web Applications",
+  "Mobile Applications",
+  "Data & Analytics",
+] as const;
+
+export type ProjectFilter = (typeof PROJECT_FILTERS)[number];
+
 export type Project = {
   id: string;
   category: string;
+  domains: ProjectDomain[];
   title: string;
   src: string;
   screenshots: string[];
@@ -196,6 +213,7 @@ const projects: Project[] = [
   {
     id: "cris",
     category: "Graduation Project",
+    domains: ["Web Applications", "Data & Analytics"],
     title: "Islamic University CRIS",
     src: "/me/projects/cris_showcase.png",
     screenshots: ["cris_showcase.png"],
@@ -228,6 +246,7 @@ const projects: Project[] = [
   {
     id: "asaqefah-analytics",
     category: "Financial & Admin BI",
+    domains: ["Web Applications", "Data & Analytics"],
     title: "Asaqefah Clubs Analytics",
     src: "/me/projects/asaqefah_analytics_cover.png",
     screenshots: [
@@ -270,6 +289,7 @@ const projects: Project[] = [
   {
     id: "iu-mushaf",
     category: "Institutional Mobile App",
+    domains: ["Mobile Applications"],
     title: "IU Mushaf (10 Qira'at)",
     src: "/me/projects/iu_mushaf_cover.png",
     screenshots: [
@@ -315,6 +335,7 @@ const projects: Project[] = [
   {
     id: "iron-glass",
     category: "Mobile Fitness & GLSL",
+    domains: ["Mobile Applications"],
     title: "Iron Glass",
     src: "/me/projects/iron_glass_overview.png",
     screenshots: [
@@ -359,6 +380,7 @@ const projects: Project[] = [
   {
     id: "res-handler",
     category: "AI Search & R&D",
+    domains: ["AI", "Web Applications"],
     title: "res-handler",
     src: "/me/projects/res_handler.jpg",
     screenshots: ["res_handler.jpg"],
@@ -391,6 +413,7 @@ const projects: Project[] = [
   {
     id: "saaed",
     category: "Enterprise ERP",
+    domains: ["Web Applications", "Data & Analytics"],
     title: "Saaed HR & Payroll ERP",
     src: "/me/projects/saaed_erp.png",
     screenshots: ["saaed_erp.png"],
@@ -423,6 +446,7 @@ const projects: Project[] = [
   {
     id: "shakkel-learn",
     category: "Corporate LMS",
+    domains: ["Web Applications"],
     title: "Shakkel LMS Platform",
     src: "/me/projects/shakkel_learn.jpg",
     screenshots: ["shakkel_learn.jpg"],
@@ -455,6 +479,7 @@ const projects: Project[] = [
   {
     id: "shakkel-store",
     category: "B2B E-Commerce",
+    domains: ["Web Applications"],
     title: "Shakkel Industrial Store",
     src: "/me/projects/shakkel_store.png",
     screenshots: ["shakkel_store.png"],
@@ -487,6 +512,7 @@ const projects: Project[] = [
   {
     id: "sitesight",
     category: "Edge AI & Vision",
+    domains: ["AI"],
     title: "SiteSight - PPE Safety AI",
     src: "/me/projects/sitesight_ui.png",
     screenshots: ["sitesight_ui.png", "sitesight_showcase.png"],
@@ -519,6 +545,7 @@ const projects: Project[] = [
   {
     id: "faster-rcnn",
     category: "Deep Learning",
+    domains: ["AI"],
     title: "Faster R-CNN Detection",
     src: "/me/projects/faster_rcnn_diagram.png",
     screenshots: ["faster_rcnn_diagram.png", "faster_rcnn_showcase.png"],
@@ -551,6 +578,7 @@ const projects: Project[] = [
   {
     id: "bone-fracture",
     category: "Medical AI",
+    domains: ["AI", "Data & Analytics"],
     title: "Bone Fracture Classifier",
     src: "/me/projects/fracturescope_ui.png",
     screenshots: ["fracturescope_ui.png", "bone_fracture_showcase.png"],
@@ -583,6 +611,7 @@ const projects: Project[] = [
   {
     id: "visual-search",
     category: "Multimodal AI",
+    domains: ["AI", "Data & Analytics"],
     title: "Visual Similarity Search",
     src: "/me/projects/visual_search_showcase.png",
     screenshots: ["visual_search_showcase.png", "visual_search_diagram.png"],
@@ -615,6 +644,7 @@ const projects: Project[] = [
   {
     id: "learnhub",
     category: "LMS",
+    domains: ["Web Applications"],
     title: "LearnHub LMS Platform",
     src: "/me/projects/learning_hub.png",
     screenshots: ["learning_hub.png"],
@@ -647,6 +677,7 @@ const projects: Project[] = [
   {
     id: "cinevault",
     category: "Desktop & Web",
+    domains: ["Web Applications"],
     title: "CineVault Movies",
     src: "/me/projects/cinevault.png",
     screenshots: ["cinevault.png"],
